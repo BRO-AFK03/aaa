@@ -266,13 +266,13 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            display: none;
+            display: block; /* Изменено для отображения фото */
         }
 
         .photo-placeholder {
             width: 100%;
             height: 100%;
-            display: flex;
+            display: none; /* Скрыто, так как фото загружено */
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -306,6 +306,197 @@
         .edit-mode .photo-frame:hover .photo-hint,
         .edit-mode .photo-frame:active .photo-hint {
             transform: translateY(0);
+        }
+
+        /* СТИЛИ ДЛЯ СЕРТИФИКАТОВ */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .certificate-card {
+            background: #faf0e0;
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px solid #7a6a58;
+            box-shadow: 0 5px 0 #5a4d3d;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #5a4d3d;
+        }
+
+        .certificate-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed #7a6a58;
+            padding-bottom: 10px;
+        }
+
+        .certificate-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e3b4a;
+        }
+
+        .certificate-badge {
+            background: #7a6a58;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .certificate-content {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .certificate-info {
+            flex: 2;
+            min-width: 150px;
+        }
+
+        .certificate-info-item {
+            margin-bottom: 8px;
+        }
+
+        .certificate-info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #5a4d3d;
+            font-weight: 700;
+        }
+
+        .certificate-info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2b5f6b;
+            word-break: break-word;
+            min-height: 1.5em;
+        }
+
+        .certificate-photo-frame {
+            flex: 0 1 150px;
+            min-width: 120px;
+            height: auto;
+            aspect-ratio: 150/120;
+            background: #b5aa99;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 4px solid #7a6a58;
+            box-shadow: 0 4px 0 #5a4d3d;
+            position: relative;
+            cursor: pointer;
+            margin: 0 auto;
+        }
+
+        .certificate-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block; /* Изменено для отображения фото */
+        }
+
+        .certificate-placeholder {
+            width: 100%;
+            height: 100%;
+            display: none; /* Скрыто, так как фото загружено */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #b5aa99, #dacdb9);
+            color: #4a3b28;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .certificate-placeholder span {
+            font-size: 0.7rem;
+            display: block;
+            padding: 0 5px;
+            margin-top: 5px;
+        }
+
+        .certificate-hint {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            color: #e6c9a8;
+            text-align: center;
+            padding: 6px;
+            transform: translateY(100%);
+            transition: transform 0.2s;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .edit-mode .certificate-photo-frame:hover .certificate-hint,
+        .edit-mode .certificate-photo-frame:active .certificate-hint {
+            transform: translateY(0);
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            border-top: 1px solid #e0d0ba;
+            padding-top: 10px;
+            margin-top: 5px;
+        }
+
+        .certificate-date {
+            font-size: 0.85rem;
+            color: #6b5a45;
+            font-style: italic;
+        }
+
+        /* КНОПКА ДОБАВЛЕНИЯ СЕРТИФИКАТА */
+        .add-certificate-btn {
+            background: #faf0e0;
+            border: 2px dashed #7a6a58;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e3b4a;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 4px 0 #5a4d3d;
+        }
+
+        .add-certificate-btn:hover {
+            background: #ffeacb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #5a4d3d;
+        }
+
+        .add-certificate-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #5a4d3d;
+        }
+
+        .edit-mode .add-certificate-btn {
+            cursor: pointer;
         }
 
         /* СТИЛИ ДЛЯ ИСТОРИИ ПОРОДЫ */
@@ -512,7 +703,7 @@
             opacity: 1;
         }
 
-        #file-input {
+        #file-input, #cert-file-input {
             display: none;
         }
 
@@ -542,15 +733,16 @@
 
         /* Для touch устройств */
         @media (hover: none) and (pointer: coarse) {
-            .btn, .photo-frame {
+            .btn, .photo-frame, .certificate-photo-frame, .add-certificate-btn {
                 cursor: pointer;
             }
             
-            .photo-hint {
+            .photo-hint, .certificate-hint {
                 transform: translateY(70%);
             }
             
-            .edit-mode .photo-frame:active .photo-hint {
+            .edit-mode .photo-frame:active .photo-hint,
+            .edit-mode .certificate-photo-frame:active .certificate-hint {
                 transform: translateY(0);
             }
             
@@ -637,12 +829,13 @@
             <!-- ФОТО -->
             <div class="photo-section">
                 <div class="photo-frame" id="photoFrame" onclick="handlePhotoClick()">
-                    <img id="animal-photo" src="" alt="Фото Юфф">
+                    <!-- Фото собаки Юфф -->
+                    <img id="animal-photo" src="WhatsApp Image 2026-03-13 at 17.09.42.jpeg" alt="Фото Юфф">
                     <div class="photo-placeholder" id="photo-placeholder">
                         🐾
                         <span>Юфф</span>
                     </div>
-                    <div class="photo-hint" id="photoHint">📸 Нажмите для загрузки фото</div>
+                    <div class="photo-hint" id="photoHint">📸 Нажмите для замены фото</div>
                 </div>
                 <input type="file" id="file-input" accept="image/*" onchange="loadPhoto(event)">
                 
@@ -797,7 +990,56 @@
                 </div>
             </div>
 
-            <!-- ИСТОРИЯ ПОРОДЫ - НОВЫЙ РАЗДЕЛ -->
+            <!-- НОВЫЙ ОТДЕЛ: СЕРТИФИКАТЫ С ФОТО -->
+            <div class="section-card">
+                <div class="section-title">📜 СЕРТИФИКАТЫ И ДИПЛОМЫ</div>
+                
+                <!-- Контейнер для сертификатов -->
+                <div class="certificates-grid" id="certificates-container">
+                    <!-- Сертификат 1 -->
+                    <div class="certificate-card" id="cert-card-0">
+                        <div class="certificate-header">
+                            <div class="certificate-title">
+                                <span contenteditable="false" id="cert-number-0">СЕРТИФИКАТ № 00912</span>
+                            </div>
+                            <div class="certificate-badge">2025г</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-info">
+                                <div class="certificate-info-item">
+                                    <div class="certificate-info-label">Наименование</div>
+                                    <div class="certificate-info-value" contenteditable="false" id="cert-name-0">Курс повышения квалификации по поиску наркотических средств</div>
+                                </div>
+                                <div class="certificate-info-item">
+                                    <div class="certificate-info-label">Дата выдачи</div>
+                                    <div class="certificate-info-value" contenteditable="false" id="cert-date-0">2025 г.</div>
+                                </div>
+                            </div>
+                            <div class="certificate-photo-frame" onclick="handleCertPhotoClick(0)">
+                                <!-- Фото сертификата -->
+                                <img id="cert-photo-0" class="certificate-photo" src="2026-03-14_14-06-17.png" alt="Фото сертификата">
+                                <div class="certificate-placeholder" id="cert-placeholder-0">
+                                    📄
+                                    <span>Нажмите для фото</span>
+                                </div>
+                                <div class="certificate-hint" id="certHint0">📸 Нажмите для замены фото</div>
+                            </div>
+                        </div>
+                        <div class="certificate-footer">
+                            <div class="certificate-date">Действителен: бессрочно</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Кнопка добавления нового сертификата -->
+                <div class="add-certificate-btn" id="addCertificateBtn" onclick="addNewCertificate()">
+                    <span>➕</span> ДОБАВИТЬ НОВЫЙ СЕРТИФИКАТ
+                </div>
+                
+                <input type="file" id="cert-file-input" accept="image/*" onchange="loadCertPhoto(event)" style="display: none;">
+            </div>
+
+            <!-- ИСТОРИЯ ПОРОДЫ -->
             <div class="history-section">
                 <div class="history-title">
                     📖 ИСТОРИЯ ПОРОДЫ: ЛАБРАДОР РЕТРИВЕР
@@ -840,18 +1082,34 @@
             'performance', 'diet', 'schedule', 'pedigree', 'retirement-date'
         ];
 
+        let certificateCount = 1;
+        let currentCertFrame = null;
+
         function enableEditMode() {
             document.getElementById('passport').classList.add('edit-mode');
             editableFields.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.setAttribute('contenteditable', 'true');
             });
+            
+            for (let i = 0; i < certificateCount; i++) {
+                const certNumber = document.getElementById(`cert-number-${i}`);
+                const certName = document.getElementById(`cert-name-${i}`);
+                const certDate = document.getElementById(`cert-date-${i}`);
+                
+                if (certNumber) certNumber.setAttribute('contenteditable', 'true');
+                if (certName) certName.setAttribute('contenteditable', 'true');
+                if (certDate) certDate.setAttribute('contenteditable', 'true');
+            }
+            
             document.getElementById('modeIndicator').className = 'mode-indicator edit';
             document.getElementById('modeIcon').innerHTML = '✏️';
             document.getElementById('modeText').innerHTML = 'Редактирование';
             document.getElementById('editBtn').disabled = true;
             document.getElementById('saveBtn').disabled = false;
-            document.getElementById('photoHint').innerHTML = '📸 Нажмите для загрузки фото';
+            document.getElementById('photoHint').innerHTML = '📸 Нажмите для замены фото';
+            
+            updateCertHints('📸 Нажмите для загрузки фото');
         }
 
         function disableEditMode() {
@@ -860,12 +1118,32 @@
                 const el = document.getElementById(id);
                 if (el) el.removeAttribute('contenteditable');
             });
+            
+            for (let i = 0; i < certificateCount; i++) {
+                const certNumber = document.getElementById(`cert-number-${i}`);
+                const certName = document.getElementById(`cert-name-${i}`);
+                const certDate = document.getElementById(`cert-date-${i}`);
+                
+                if (certNumber) certNumber.removeAttribute('contenteditable');
+                if (certName) certName.removeAttribute('contenteditable');
+                if (certDate) certDate.removeAttribute('contenteditable');
+            }
+            
             document.getElementById('modeIndicator').className = 'mode-indicator view';
             document.getElementById('modeIcon').innerHTML = '👁️';
             document.getElementById('modeText').innerHTML = 'Просмотр';
             document.getElementById('editBtn').disabled = false;
             document.getElementById('saveBtn').disabled = true;
             document.getElementById('photoHint').innerHTML = '📸 Включите режим редактирования';
+            
+            updateCertHints('📸 Включите режим редактирования');
+        }
+
+        function updateCertHints(text) {
+            for (let i = 0; i < certificateCount; i++) {
+                const hint = document.getElementById(`certHint${i}`);
+                if (hint) hint.innerHTML = text;
+            }
         }
 
         function saveAndLock() {
@@ -884,6 +1162,26 @@
             const photo = document.getElementById('animal-photo');
             if (photo.src) localStorage.setItem('yuffDogPhoto', photo.src);
             
+            for (let i = 0; i < certificateCount; i++) {
+                const certPhoto = document.getElementById(`cert-photo-${i}`);
+                const certNumber = document.getElementById(`cert-number-${i}`);
+                const certName = document.getElementById(`cert-name-${i}`);
+                const certDate = document.getElementById(`cert-date-${i}`);
+                
+                if (certPhoto && certPhoto.src) {
+                    localStorage.setItem(`yuffCertPhoto${i}`, certPhoto.src);
+                }
+                if (certNumber) {
+                    localStorage.setItem(`yuffCertNumber${i}`, certNumber.innerHTML);
+                }
+                if (certName) {
+                    localStorage.setItem(`yuffCertName${i}`, certName.innerHTML);
+                }
+                if (certDate) {
+                    localStorage.setItem(`yuffCertDate${i}`, certDate.innerHTML);
+                }
+            }
+            
             const notification = document.getElementById('saveNotification');
             notification.classList.add('show');
             setTimeout(() => notification.classList.remove('show'), 2000);
@@ -898,6 +1196,7 @@
                     if (el) el.innerHTML = data[id];
                 });
             }
+            
             const savedPhoto = localStorage.getItem('yuffDogPhoto');
             if (savedPhoto) {
                 const img = document.getElementById('animal-photo');
@@ -906,11 +1205,52 @@
                 img.style.display = 'block';
                 placeholder.style.display = 'none';
             }
+            
+            loadCertificates();
+        }
+
+        function loadCertificates() {
+            for (let i = 0; i < 10; i++) {
+                const savedCertPhoto = localStorage.getItem(`yuffCertPhoto${i}`);
+                const savedCertNumber = localStorage.getItem(`yuffCertNumber${i}`);
+                const savedCertName = localStorage.getItem(`yuffCertName${i}`);
+                const savedCertDate = localStorage.getItem(`yuffCertDate${i}`);
+                
+                if (savedCertPhoto || savedCertNumber || savedCertName || savedCertDate) {
+                    setTimeout(() => {
+                        const certImg = document.getElementById(`cert-photo-${i}`);
+                        const certPlaceholder = document.getElementById(`cert-placeholder-${i}`);
+                        if (certImg && certPlaceholder && savedCertPhoto) {
+                            certImg.src = savedCertPhoto;
+                            certImg.style.display = 'block';
+                            certPlaceholder.style.display = 'none';
+                        }
+                        
+                        const certNumber = document.getElementById(`cert-number-${i}`);
+                        if (certNumber && savedCertNumber) certNumber.innerHTML = savedCertNumber;
+                        
+                        const certName = document.getElementById(`cert-name-${i}`);
+                        if (certName && savedCertName) certName.innerHTML = savedCertName;
+                        
+                        const certDate = document.getElementById(`cert-date-${i}`);
+                        if (certDate && savedCertDate) certDate.innerHTML = savedCertDate;
+                    }, 100 * i);
+                }
+            }
         }
 
         function handlePhotoClick() {
             if (document.getElementById('passport').classList.contains('edit-mode')) {
                 document.getElementById('file-input').click();
+            } else {
+                alert('Включите режим редактирования!');
+            }
+        }
+
+        function handleCertPhotoClick(certIndex) {
+            if (document.getElementById('passport').classList.contains('edit-mode')) {
+                currentCertFrame = certIndex;
+                document.getElementById('cert-file-input').click();
             } else {
                 alert('Включите режим редактирования!');
             }
@@ -928,6 +1268,71 @@
                     placeholder.style.display = 'none';
                 }
                 reader.readAsDataURL(file);
+            }
+        }
+
+        function loadCertPhoto(event) {
+            const file = event.target.files[0];
+            if (file && currentCertFrame !== null) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const certImg = document.getElementById(`cert-photo-${currentCertFrame}`);
+                    const certPlaceholder = document.getElementById(`cert-placeholder-${currentCertFrame}`);
+                    if (certImg && certPlaceholder) {
+                        certImg.src = e.target.result;
+                        certImg.style.display = 'block';
+                        certPlaceholder.style.display = 'none';
+                    }
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addNewCertificate() {
+            const container = document.getElementById('certificates-container');
+            const index = certificateCount;
+            
+            const certHtml = `
+                <div class="certificate-card" id="cert-card-${index}">
+                    <div class="certificate-header">
+                        <div class="certificate-title">
+                            <span contenteditable="false" id="cert-number-${index}">СЕРТИФИКАТ № ${String(index + 1).padStart(3, '0')}</span>
+                        </div>
+                        <div class="certificate-badge">НОВЫЙ</div>
+                    </div>
+                    <div class="certificate-content">
+                        <div class="certificate-info">
+                            <div class="certificate-info-item">
+                                <div class="certificate-info-label">Наименование</div>
+                                <div class="certificate-info-value" contenteditable="false" id="cert-name-${index}"></div>
+                            </div>
+                            <div class="certificate-info-item">
+                                <div class="certificate-info-label">Дата выдачи</div>
+                                <div class="certificate-info-value" contenteditable="false" id="cert-date-${index}"></div>
+                            </div>
+                        </div>
+                        <div class="certificate-photo-frame" onclick="handleCertPhotoClick(${index})">
+                            <img id="cert-photo-${index}" class="certificate-photo" src="" alt="Фото сертификата ${index + 1}">
+                            <div class="certificate-placeholder" id="cert-placeholder-${index}">
+                                📄
+                                <span>Нажмите для фото</span>
+                            </div>
+                            <div class="certificate-hint" id="certHint${index}">📸 ${document.getElementById('passport').classList.contains('edit-mode') ? 'Нажмите для загрузки фото' : 'Включите режим редактирования'}</div>
+                        </div>
+                    </div>
+                    <div class="certificate-footer">
+                        <div class="certificate-date"></div>
+                    </div>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', certHtml);
+            certificateCount++;
+            
+            if (document.getElementById('passport').classList.contains('edit-mode')) {
+                document.getElementById(`cert-number-${index}`).setAttribute('contenteditable', 'true');
+                document.getElementById(`cert-name-${index}`).setAttribute('contenteditable', 'true');
+                document.getElementById(`cert-date-${index}`).setAttribute('contenteditable', 'true');
             }
         }
 
